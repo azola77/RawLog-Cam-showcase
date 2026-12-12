@@ -8,12 +8,13 @@ Current version: **0.7.0-beta9**, for Android 9 and newer. [Download it from Rel
 
 I wanted to shoot Log on my phone: flat footage that keeps the highlights and shadows, so I can grade it properly in
 DaVinci Resolve. Then I found out that Log video on phones is mostly a feature of new flagships. My phones have
-capable sensors, but neither their own camera apps nor the apps I tried would record Log on them. Some needed a
-different chip, some needed a newer phone, and some simply didn't work.
+capable sensors, but neither their own camera apps nor any app I tried would record Log on them: some needed a
+different chip, some a newer phone, and some simply didn't work.
 
 The second push came from cinema cameras. Shooting **open gate** on cameras like the Sony FX3 means recording the
-whole sensor instead of a cropped 16:9 window, then deciding the frame later: one take can become a landscape film and
-a vertical reel. I wanted my phone's sensor used the same way, all of it, not just the part a default video mode keeps.
+whole sensor instead of a cropped 16:9 window and deciding the frame later, so one take can become both a landscape
+film and a vertical reel. I wanted my phone's sensor used the same way: all of it, not just the part a normal video
+mode keeps.
 
 So I built the camera app I couldn't find.
 
@@ -24,23 +25,24 @@ So I built the camera app I couldn't find.
   Apple Log so the clips work with existing LUTs and grading workflows.
 - **Full sensor, open-gate style.** Records the sensor's whole 4:3 picture (4000x3000 on the Note 20 Ultra,
   2880x2160 on the Galaxy S8+) so one clip can be cropped to 16:9 and to 9:16 later. Lines on screen show both crops.
-- **More resolution than the phone offers.** On the 2017 Galaxy S8+ the camera doesn't list 4K to apps at all; the app
-  records **4032x2268** straight from the sensor at a steady 30 fps.
+- **4K on a phone that keeps it from other apps.** The 2017 Galaxy S8+ only offers 4K video in Samsung's own camera
+  app. RawLog Cam records **4032x2268** (slightly larger than standard 4K) straight from the sensor at a steady 30 fps.
 - **It adapts to each phone, and proves it.** The app reads what the camera and video encoder say they can do, then
-  **Check this phone** test-runs every risky mode (4K, 60 fps, full sensor, Log) for a few seconds. Only modes that ran
-  cleanly are offered. Phones often claim more than they can deliver; this way nothing that drops frames reaches you.
+  **Check this phone** test-runs every demanding mode (4K, 60 fps, full sensor, Log) for a few seconds. Only modes that
+  ran cleanly are offered. Phones often claim more than they can deliver; this way no mode that drops frames reaches
+  you.
 - **Grade-ready.** A "Normal colours" preview while shooting Log, and `.cube` LUT files that turn each Log type into
   standard colours in DaVinci Resolve, CapCut or VN.
 - **Real camera controls, auto by default.** ISO, shutter (as speed or angle), focus with focus peaking, white balance
-  in Kelvin, exposure compensation. Plus a histogram, too-bright warning, frame guides, a sound meter and a counter
-  for skipped frames.
+  in Kelvin and exposure compensation. Plus a histogram, a too-bright warning, frame guides, a sound meter and a
+  counter for skipped frames.
 
 ## Tested phones
 
 | Phone | Android | What it records |
 |---|---|---|
 | Galaxy Note 20 Ultra (SM-N986B, Exynos 990) | 13 | 4K at 24, 30 and 60 fps; full sensor 4000x3000 up to 30 fps; all Log types |
-| Galaxy S8+ (SM-G955F, Exynos 8895) | 9 | 4032x2268 at 30 fps; full sensor 2880x2160 at 30 fps; 1080p at 24 and 30 fps; Log |
+| Galaxy S8+ (SM-G955F, Exynos 8895) | 9 | 4032x2268 at 30 fps; full sensor 2880x2160 at 30 fps; 1080p at 30 fps; Log (no 60 fps) |
 
 Other phones: run **Settings → Check this phone**. It takes about a minute and tells you what works.
 
@@ -48,12 +50,13 @@ Other phones: run **Settings → Check this phone**. It takes about a minute and
 
 Most of the work was finding out what each phone really does, not what it says it does:
 
-- The S8+ camera driver mistook one kind of preview stream for a photo stream and stalled every test above 1080p.
-  Reading its own log over USB found the cause; the check now uses a preview the driver handles correctly.
-- Some routes are simply too slow: copying 4K frames through the graphics chip tops out at about 31 fps on the S8+, so
-  the app has the camera write straight into the hardware encoder instead.
-- Settings that make some camera drivers crash the whole phone are avoided on every phone: the app never changes the
-  sensor mode while the camera is streaming.
+- On the S8+, the camera driver mistook one kind of preview stream for a photo stream, and every test above 1080p
+  stalled. The phone's system log, read over USB, showed why. The check now uses a preview the driver handles
+  correctly.
+- Some routes are simply too slow. Passing 4K frames through the graphics chip couldn't hold a steady 30 fps on the
+  S8+, so there the camera writes straight into the hardware video encoder instead.
+- Some camera drivers crash the whole phone if the sensor mode changes while the camera is running. The app never
+  does that, on any phone: it closes and reopens the camera instead.
 
 ## Privacy
 
@@ -62,6 +65,13 @@ Most of the work was finding out what each phone really does, not what it says i
 - **No tracking:** no analytics, ads, crash reporters or Google Play Services.
 - **Where files go:** clips to `Movies/RawLogCam`; LUTs, camera logs and check reports to `Download/RawLogCam`.
   Nothing leaves the phone unless you copy it. App backup is turned off.
+
+## Disclaimer
+
+RawLog Cam is a personal hobby project, shared as is. You install and use it at your own risk. It pushes phone
+cameras harder than their own apps do: phones may get warm, and rarely a phone may freeze or restart during
+**Check this phone**. Don't rely on it for footage you can't afford to lose. The author is not responsible for any
+damage to devices, or for lost recordings or data. See [LICENSE](LICENSE).
 
 ## Installing
 
@@ -77,7 +87,7 @@ The APK is signed with the author's own key. Signing certificate SHA-256:
 
 - Video is 8-bit: these phones have no hardware 10-bit recording path for apps.
 - 60 fps depends on the phone (the Note 20 Ultra main lens: yes; the S8+: no).
-- RAW video is not planned: the cameras deliver RAW frames too slowly and unevenly.
+- RAW video is not planned: the tested phones deliver RAW frames too slowly and unevenly.
 
 ## Built with
 
@@ -86,7 +96,7 @@ used.
 
 ## Testing on other devices
 
-Testing on other phones is by invitation: contact the author first. Invited testers attach the **Check this phone**
+Testing on other phones is by invitation: if you'd like to help, contact the author first. Invited testers attach the **Check this phone**
 report to the **Device test report** issue template.
 
 ## License
