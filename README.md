@@ -1,0 +1,95 @@
+# RawLog Cam
+
+**Cinema-style Log video and full-sensor recording for phones the camera makers left behind.**
+
+Current version: **0.7.0-beta9**, for Android 9 and newer. [Download it from Releases](../../releases).
+
+## Why I built this
+
+I wanted to shoot Log on my phone: flat footage that keeps the highlights and shadows, so I can grade it properly in
+DaVinci Resolve. Then I found out that Log video on phones is mostly a feature of new flagships. My phones have
+capable sensors, but neither their own camera apps nor the apps I tried would record Log on them. Some needed a
+different chip, some needed a newer phone, and some simply didn't work.
+
+The second push came from cinema cameras. Shooting **open gate** on cameras like the Sony FX3 means recording the
+whole sensor instead of a cropped 16:9 window, then deciding the frame later: one take can become a landscape film and
+a vertical reel. I wanted my phone's sensor used the same way, all of it, not just the part a default video mode keeps.
+
+So I built the camera app I couldn't find.
+
+## What it does
+
+- **Log on phones that don't support it.** The app drives the phone's image processor with its own tone curve
+  (RawLog) instead of waiting for the maker to add a Log mode. Pick RawLog, or S-Log3, LogC3, V-Log, F-Log or
+  Apple Log so the clips work with existing LUTs and grading workflows.
+- **Full sensor, open-gate style.** Records the sensor's whole 4:3 picture (4000x3000 on the Note 20 Ultra,
+  2880x2160 on the Galaxy S8+) so one clip can be cropped to 16:9 and to 9:16 later. Lines on screen show both crops.
+- **More resolution than the phone offers.** On the 2017 Galaxy S8+ the camera doesn't list 4K to apps at all; the app
+  records **4032x2268** straight from the sensor at a steady 30 fps.
+- **It adapts to each phone, and proves it.** The app reads what the camera and video encoder say they can do, then
+  **Check this phone** test-runs every risky mode (4K, 60 fps, full sensor, Log) for a few seconds. Only modes that ran
+  cleanly are offered. Phones often claim more than they can deliver; this way nothing that drops frames reaches you.
+- **Grade-ready.** A "Normal colours" preview while shooting Log, and `.cube` LUT files that turn each Log type into
+  standard colours in DaVinci Resolve, CapCut or VN.
+- **Real camera controls, auto by default.** ISO, shutter (as speed or angle), focus with focus peaking, white balance
+  in Kelvin, exposure compensation. Plus a histogram, too-bright warning, frame guides, a sound meter and a counter
+  for skipped frames.
+
+## Tested phones
+
+| Phone | Android | What it records |
+|---|---|---|
+| Galaxy Note 20 Ultra (SM-N986B, Exynos 990) | 13 | 4K at 24, 30 and 60 fps; full sensor 4000x3000 up to 30 fps; all Log types |
+| Galaxy S8+ (SM-G955F, Exynos 8895) | 9 | 4032x2268 at 30 fps; full sensor 2880x2160 at 30 fps; 1080p at 24 and 30 fps; Log |
+
+Other phones: run **Settings → Check this phone**. It takes about a minute and tells you what works.
+
+## How it gets there
+
+Most of the work was finding out what each phone really does, not what it says it does:
+
+- The S8+ camera driver mistook one kind of preview stream for a photo stream and stalled every test above 1080p.
+  Reading its own log over USB found the cause; the check now uses a preview the driver handles correctly.
+- Some routes are simply too slow: copying 4K frames through the graphics chip tops out at about 31 fps on the S8+, so
+  the app has the camera write straight into the hardware encoder instead.
+- Settings that make some camera drivers crash the whole phone are avoided on every phone: the app never changes the
+  sensor mode while the camera is streaming.
+
+## Privacy
+
+- **No internet permission.** Android blocks the app from the network entirely.
+- **Permissions:** Camera and Microphone only (plus storage on Android 9, which needs it to save clips).
+- **No tracking:** no analytics, ads, crash reporters or Google Play Services.
+- **Where files go:** clips to `Movies/RawLogCam`; LUTs, camera logs and check reports to `Download/RawLogCam`.
+  Nothing leaves the phone unless you copy it. App backup is turned off.
+
+## Installing
+
+1. Download the APK from [Releases](../../releases).
+2. Copy it to the phone (USB file transfer, SD card or Quick Share) and open it in My Files. USB debugging is not
+   needed.
+3. Open **Settings → Check this phone** once.
+
+The APK is signed with the author's own key. Signing certificate SHA-256:
+`19f31699d4ca3af5b3acaed8591dcf5635a44a2e95c943e18f0b340e09d1fd81`
+
+## Limits
+
+- Video is 8-bit: these phones have no hardware 10-bit recording path for apps.
+- 60 fps depends on the phone (the Note 20 Ultra main lens: yes; the S8+: no).
+- RAW video is not planned: the cameras deliver RAW frames too slowly and unevenly.
+
+## Built with
+
+Kotlin, Jetpack Compose, Camera2, MediaCodec and OpenGL ES. Written from scratch: no code from other camera apps is
+used.
+
+## Testing on other devices
+
+Testing on other phones is by invitation: contact the author first. Invited testers attach the **Check this phone**
+report to the **Device test report** issue template.
+
+## License
+
+RawLog Cam is closed source. The source code is private; this repository holds the description and the official APK
+downloads. You may install the APK for personal use. See [LICENSE](LICENSE).
