@@ -2,7 +2,7 @@
 
 **Cinema-style Log video and full-sensor recording for phones the camera makers left behind.**
 
-Current version: **0.7.0-beta9**, for Android 9 and newer. [Download it from Releases](../../releases).
+Versions: **0.6.8** (stable, Galaxy Note 20 Ultra only) and **0.7.0-beta9** (beta, any phone with Android 9 or newer). [Download from Releases](../../releases).
 
 ## Why I built this
 
@@ -95,7 +95,8 @@ damage to devices, or for lost recordings or data. See [LICENSE](LICENSE).
 
 ## Installing
 
-1. Download the APK from [Releases](../../releases).
+1. Download the APK from [Releases](../../releases): **0.6.8** for the Galaxy Note 20 Ultra,
+   or the **0.7.0-beta9** pre-release for other Android phones.
 2. Copy it to the phone (USB file transfer, SD card or Quick Share) and open it in My Files. USB debugging is not
    needed.
 3. Open **Settings → Check this phone** once.
