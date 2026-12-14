@@ -37,6 +37,26 @@ So I built the camera app I couldn't find.
   in Kelvin and exposure compensation. Plus a histogram, a too-bright warning, frame guides, a sound meter and a
   counter for skipped frames.
 
+## Screenshots
+
+> **Illustrations.** These show the app's real screen on the Galaxy Note 20 Ultra: its controls, readouts, grid,
+> level, crop lines and histogram. The picture in the viewfinder is a frame from my Bavaria trip (Obersee), filmed
+> with Samsung's camera before RawLog Cam could record. The Log looks are simulated with the app's own Log curves,
+> so they show how flat each profile is, not a real RawLog Cam recording.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/standard.jpg" alt="Standard: normal colours" width="240"><br><sub>Standard: normal colours</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/slog3.jpg" alt="S-Log3: flat, for grading (simulated)" width="240"><br><sub>S-Log3: flat, for grading (simulated)</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/rawlog-60fps.jpg" alt="RawLog at 4K 60 fps (simulated)" width="240"><br><sub>RawLog at 4K 60 fps (simulated)</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/full-sensor-standard.jpg" alt="Full sensor with 16:9 and 9:16 crop lines" width="240"><br><sub>Full sensor with 16:9 and 9:16 crop lines</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/full-sensor-slog3.jpg" alt="Full sensor in S-Log3 (simulated)" width="240"><br><sub>Full sensor in S-Log3 (simulated)</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/settings.jpg" alt="Settings in plain words" width="240"><br><sub>Settings in plain words</sub></td>
+</tr>
+</table>
+
 ## Tested phones
 
 | Phone | Android | What it records |
